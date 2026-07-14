@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+
+    <link rel="stylesheet" href="weather.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="weather-card">
+
+        <h1>Weather App</h1>
+<input type="text" id="city" list="cities" placeholder="Enter or select a city">
+
+<datalist id="cities">
+    <option value="Chennai">
+    <option value="Coimbatore">
+    <option value="Madurai">
+    <option value="Trichy">
+    <option value="Salem">
+    <option value="Bangalore">
+    <option value="Hyderabad">
+    <option value="Mumbai">
+    <option value="Delhi">
+    <option value="Kolkata">
+</datalist>
+     
+<button id="searchBtn">Search</button>
+        <div class="weather">
+
+            <img
+            id="weatherIcon"
+            src="https://openweathermap.org/img/wn/01d@2x.png"
+            alt="Weather Icon">
+
+            <h2 id="temperature">--°C</h2>
+
+            <h3 id="cityName">City Name</h3>
+
+            <p id="description">
+                Weather Description
+            </p>
+
+        </div>
+
+        <div class="details">
+
+            <div class="detail-box">
+
+                <i class="fa-solid fa-droplet"></i>
+
+                <div>
+                    <p>Humidity</p>
+                    <h4 id="humidity">0%</h4>
+                </div>
+
+            </div>
+
+            <div class="detail-box">
+
+                <i class="fa-solid fa-wind"></i>
+
+                <div>
+                    <p>Wind Speed</p>
+                    <h4 id="wind">0 km/h</h4>
+                </div>
+
+            </div>
+
+        </div>
+
+        <p id="error"></p>
+
+    </div>
+
+</div>
+
+<script src="wscript.js"></script>
+
+</body>
+</html>

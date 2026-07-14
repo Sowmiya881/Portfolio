@@ -1,0 +1,178 @@
+﻿ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lost & Found App</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f4f4;
+}
+
+header {
+    background: #007bff;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+.container {
+    padding: 15px;
+}
+
+input, textarea, select {
+    width: 100%;
+    margin: 8px 0;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background: #28a745;
+    color: white;
+    padding: 10px;
+    border: none;
+    width: 100%;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #218838;
+}
+
+.item {
+    background: white;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.lost {
+    border-left: 5px solid red;
+}
+
+.found {
+    border-left: 5px solid green;
+}
+
+.delete-btn {
+    background: red;
+    margin-top: 8px;
+}
+
+.delete-btn:hover {
+    background: darkred;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>Lost & Found</h1>
+</header>
+
+<div class="container">
+
+    <h2>Post Item</h2>
+
+    <input type="text" id="title" placeholder="Item Title">
+    <input type="text" id="category" placeholder="Category">
+    <input type="text" id="location" placeholder="Location">
+    <textarea id="description" placeholder="Description"></textarea>
+
+    <select id="status">
+        <option value="lost">Lost</option>
+        <option value="found">Found</option>
+    </select>
+
+    <button onclick="addItem()">Post Item</button>
+
+    <h2>Search</h2>
+    <input type="text" id="search" placeholder="Search..." onkeyup="searchItems()">
+
+    <div id="items"></div>
+
+</div>
+
+<script>
+let items = JSON.parse(localStorage.getItem("items")) || [];
+
+function addItem() {
+    let title = document.getElementById("title").value;
+    let category = document.getElementById("category").value;
+    let location = document.getElementById("location").value;
+    let description = document.getElementById("description").value;
+    let status = document.getElementById("status").value;
+
+    if (title === "" || location === "") {
+        alert("Please fill required fields");
+        return;
+    }
+
+    let item = { title, category, location, description, status };
+
+    items.push(item);
+    localStorage.setItem("items", JSON.stringify(items));
+
+    displayItems();
+    clearForm();
+}
+
+function displayItems(list = items) {
+    let container = document.getElementById("items");
+    container.innerHTML = "";
+
+    list.forEach((item, index) => {
+        let div = document.createElement("div");
+        div.className = "item " + item.status;
+
+        div.innerHTML = `
+            <h3>${item.title}</h3>
+            <p><b>Category:</b> ${item.category}</p>
+            <p><b>Location:</b> ${item.location}</p>
+            <p>${item.description}</p>
+            <b>${item.status.toUpperCase()}</b>
+            <button class="delete-btn" onclick="deleteItem(${index})">Delete</button>
+        `;
+
+        container.appendChild(div);
+    });
+}
+
+function deleteItem(index) {
+    if (confirm("Are you sure you want to delete this item?")) {
+        items.splice(index, 1);
+        localStorage.setItem("items", JSON.stringify(items));
+        displayItems();
+    }
+}
+
+function searchItems() {
+    let value = document.getElementById("search").value.toLowerCase();
+
+    let filtered = items.filter(item =>
+        item.title.toLowerCase().includes(value) ||
+        item.location.toLowerCase().includes(value)
+    );
+
+    displayItems(filtered);
+}
+
+function clearForm() {
+    document.getElementById("title").value = "";
+    document.getElementById("category").value = "";
+    document.getElementById("location").value = "";
+    document.getElementById("description").value = "";
+}
+
+displayItems();
+</script>
+
+</body>
+</html>
